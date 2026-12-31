@@ -87,7 +87,7 @@ async function photo(fig){try{
 const s=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(fig.dataset.w))).json();
 const src=s.originalimage&&s.originalimage.source;
 if(!src||!src.includes('/wikipedia/commons/'))return;
-const name=decodeURIComponent(src.split('?')[0].split('/').pop());
+const m=src.split('?')[0].match(/\/commons\/(?:thumb\/)?\w\/\w\w\/([^\/]+)/);if(!m)return;const name=decodeURIComponent(m[1]);
 const r=await(await fetch('https://commons.wikimedia.org/w/api.php?origin=*&action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&titles='+encodeURIComponent('File:'+name))).json();
 const i=Object.values(r.query.pages)[0].imageinfo[0],md=i.extmetadata,a=document.createElement('a');
 a.href=i.descriptionurl;a.target='_blank';a.rel='noopener';
